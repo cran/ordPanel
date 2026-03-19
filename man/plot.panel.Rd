@@ -2,7 +2,7 @@
 % Please edit documentation in R/consort.R
 \name{plot.panel}
 \alias{plot.panel}
-\title{CONSORT-Like Flow-Chart of Ordered \linkS4class{panel}}
+\title{Flow-Chart of Ordered \linkS4class{panel}}
 \usage{
 \method{plot}{panel}(x, ...)
 }
@@ -13,8 +13,15 @@
 except for \code{data}, \code{orders} and \code{side_box}}
 }
 \value{
-The function \code{\link[=plot.panel]{plot.panel()}} returns an R object of class \code{'consort'}.
+The function \code{\link[=plot.panel]{plot.panel()}} returns
+\itemize{
+\item{an R object of class \code{'consort'}
+(returned from the function \link[consort]{consort_plot}),
+if the input \linkS4class{panel} has a non-default \verb{@consort} slot;}
+\item{an \link[base]{invisible} \code{NULL}-value,
+if the input \linkS4class{panel} has a default \verb{@consort} slot.}
+}
 }
 \description{
-To create a CONSORT-Like flow-chart of an ordered \linkS4class{panel}.
+To create a flow-chart for the creation of an ordered \linkS4class{panel}.
 }

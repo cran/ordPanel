@@ -2,7 +2,7 @@
 % Please edit documentation in R/consort.R
 \name{plot.panellist}
 \alias{plot.panellist}
-\title{CONSORT-Like Flow-Chart of Ordered \link{panellist}}
+\title{Flow-Charts of Ordered \link{panellist}}
 \usage{
 \method{plot}{panellist}(x, ...)
 }
@@ -13,8 +13,16 @@
 \strong{not} for the function \code{\link[=plot.panel]{plot.panel()}}}
 }
 \value{
-The function \code{\link[=plot.panellist]{plot.panellist()}} returns a \link[patchwork]{patchwork}.
+The function \code{\link[=plot.panellist]{plot.panellist()}} returns
+\itemize{
+\item{a \link[patchwork]{patchwork},
+(returned from the function \link[patchwork]{wrap_plots}),
+if the input \link{panellist} has at least one \linkS4class{panel}
+with a non-default \verb{@consort} slot;}
+\item{an \link[base]{invisible} \code{NULL}-value,
+if all \linkS4class{panel}s in the input \link{panellist} have a default \verb{@consort} slot.}
+}
 }
 \description{
-To create a CONSORT-Like flow-chart of an ordered \link{panellist}.
+To create flow-charts for the creation of an ordered \link{panellist}.
 }

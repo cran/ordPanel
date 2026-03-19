@@ -1,9 +1,9 @@
 
 
-#' @title CONSORT-Like Flow-Chart of Ordered \linkS4class{panel}
+#' @title Flow-Chart of Ordered \linkS4class{panel}
 #' 
 #' @description
-#' To create a CONSORT-Like flow-chart of an ordered \linkS4class{panel}.
+#' To create a flow-chart for the creation of an ordered \linkS4class{panel}.
 #' 
 #' @param x an ordered \linkS4class{panel}
 #' 
@@ -11,7 +11,15 @@
 #' except for `data`, `orders` and `side_box`
 #' 
 #' @returns 
-#' The function [plot.panel()] returns an R object of class `'consort'`.
+#' The function [plot.panel()] returns 
+#' \itemize{
+#' \item{an R object of class `'consort'` 
+#' (returned from the function \link[consort]{consort_plot}), 
+#' if the input \linkS4class{panel} has a non-default `@consort` slot;}
+#' \item{an \link[base]{invisible} `NULL`-value, 
+#' if the input \linkS4class{panel} has a default `@consort` slot.}
+#' }
+#' 
 #' 
 #' @importFrom consort consort_plot
 #' @export plot.panel
@@ -20,6 +28,7 @@ plot.panel <- function(x, ...) {
   
   cst <- x@consort
   nc <- length(cst)
+  if (!nc) return(invisible()) # exception handling
   
   ord <- rep('Signatures', times = nc * 2 + 1L)
   names(ord) <- rep('signature', times = length(ord))
@@ -33,16 +42,20 @@ plot.panel <- function(x, ...) {
     signature = cst |> nrow() |> seq_len(),
     cst
   ) |>
-    consort_plot(data = _, orders = ord, side_box = names(cst), ...)
+    consort_plot(
+      data = _, 
+      orders = ord, 
+      side_box = names(cst), 
+      ...)
     
 } 
 
 
 
-#' @title CONSORT-Like Flow-Chart of Ordered [panellist]
+#' @title Flow-Charts of Ordered [panellist]
 #' 
 #' @description
-#' To create a CONSORT-Like flow-chart of an ordered [panellist].
+#' To create flow-charts for the creation of an ordered [panellist].
 #' 
 #' @param x an ordered [panellist]
 #' 
@@ -50,17 +63,31 @@ plot.panel <- function(x, ...) {
 #' **not** for the function [plot.panel()]
 #' 
 #' @returns 
-#' The function [plot.panellist()] returns a \link[patchwork]{patchwork}.
+#' The function [plot.panellist()] returns 
+#' \itemize{
+#' \item{a \link[patchwork]{patchwork}, 
+#' (returned from the function \link[patchwork]{wrap_plots}), 
+#' if the input [panellist] has at least one \linkS4class{panel} 
+#' with a non-default `@consort` slot;}
+#' \item{an \link[base]{invisible} `NULL`-value, 
+#' if all \linkS4class{panel}s in the input [panellist] have a default `@consort` slot.}
+#' }
+#' 
+#' 
 #' 
 #' @importFrom consort build_grid
 #' @export plot.panellist
 #' @export
 plot.panellist <- function(x, ...) {
   
-  x |> 
+  p <- x |>
+    lapply(FUN = plot.panel)
+  p <- p[lengths(p) > 0L] # remove exception case(s)
+  if (!length(p)) return(invisible()) # exception handling
+  
+  p |> 
     lapply(FUN = \(i) {
       i |> 
-        plot.panel() |> 
         build_grid() |>
         wrap_elements()
     }) |>

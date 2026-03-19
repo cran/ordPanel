@@ -8,12 +8,7 @@
 #' @references
 #' \doi{10.1159/000545366}
 #' 
-#' @examples
-#' # data used in 
-#' .zezulinski25()
-#' 
-#' 
 #' @name pkg_data
-'m1'
+'zezulinski1'
 #' @rdname pkg_data
-'m0'
+'zezulinski0'
