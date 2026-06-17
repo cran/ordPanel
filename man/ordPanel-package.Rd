@@ -12,12 +12,18 @@ The ordered panel methodology (Zezulinski et al 2025 \doi{10.1159/000545366}) pr
 Useful links:
 \itemize{
   \item \url{https://github.com/tingtingzhan/ordPanel}
+  \item \url{https://tingtingzhan.quarto.pub/ordpanel/}
   \item \url{https://tingtingzhan-ordpanel.netlify.app}
 }
 
 }
 \author{
 \strong{Maintainer}: Tingting Zhan \email{tingtingzhan@gmail.com} (\href{https://orcid.org/0000-0001-9971-4844}{ORCID})
+
+Authors:
+\itemize{
+  \item Tingting Zhan \email{tingtingzhan@gmail.com} (\href{https://orcid.org/0000-0001-9971-4844}{ORCID})
+}
 
 Other contributors:
 \itemize{

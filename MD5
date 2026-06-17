@@ -1,4 +1,4 @@
-bffaf571eaf86c092a9f915f6654a7a8 *DESCRIPTION
+2ab5676014bbf0838f367a2788180dcc *DESCRIPTION
 d540893ffe1da6e1b6a9d7cda9fa5af5 *NAMESPACE
 42e9af8f0a72116c78d4d2b6d288ab1b *R/0PACKAGE.R
 04bd0db57e9ce23d2b5400463354a450 *R/S3_panel.R
@@ -9,10 +9,10 @@ e3dc8c755e4b2904065d53747edf308a *R/panel.R
 367c3a1ec8a53052ad82985c2d5c8280 *R/panellist.R
 86b78dc722198e91298990d07affccbc *R/sysdata.rda
 01361d9af243e08701923fba43960391 *R/true_positive.R
-f51ba7c8bc94d8cf1fd072b85c6e53ab *build/partial.rdb
+533839446f70bde34a1050627ce80586 *build/partial.rdb
 86b78dc722198e91298990d07affccbc *data/data.rda
 32f11470c83d9583ac5061b3fb9e59f0 *man/autoplot.panellist.Rd
-50750d9985a68730bc9e4e92a0b15d4e *man/ordPanel-package.Rd
+483ae3e0537a0f758cede42670d3bb10 *man/ordPanel-package.Rd
 a10f96b2c6b8f49eeab149738222f0c7 *man/panel.Rd
 4faff8075bdf6cf6b1b712b5a2655ef6 *man/panellist.Rd
 2f81ddd76aafab3d29d78dc571339d29 *man/pkg_data.Rd
